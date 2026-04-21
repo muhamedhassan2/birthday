@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 22nd Birthday, Simsimty 🌿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+  :root {
+    --sage: #7C9E8A;
+    --sage-light: #A8C4B0;
+    --sage-pale: #E8F0EB;
+    --rose: #C4837A;
+    --rose-light: #E8ADA8;
+    --rose-pale: #FAF0EF;
+    --gold: #C9A96E;
+    --gold-light: #E4C99A;
+    --gold-pale: #FBF5EB;
+    --cream: #FAF8F4;
+    --dark: #2D3B35;
+    --dark-soft: #4A5E55;
+    --text: #3A4A42;
+    --text-soft: #7A8F85;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(250,248,244,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(124,158,138,0.15);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--sage);
+    letter-spacing: 0.02em;
+  }
+  .logo span { color: var(--rose); font-style: italic; }
+  nav ul {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  nav ul li a {
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-soft); text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav ul li a:hover { color: var(--sage); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 6rem 2rem 4rem;
+    background: linear-gradient(160deg, var(--sage-pale) 0%, var(--cream) 40%, var(--rose-pale) 100%);
+  }
+  .hero-bg-circle {
+    position: absolute; border-radius: 50%; opacity: 0.12;
+    background: var(--sage);
+  }
+  .hero-bg-circle:nth-child(1) { width: 600px; height: 600px; top: -200px; left: -200px; }
+  .hero-bg-circle:nth-child(2) { width: 400px; height: 400px; bottom: -100px; right: -100px; background: var(--rose); opacity: 0.1; }
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem; font-weight: 500;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    line-height: 1.1; text-align: center;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--rose); }
+  .hero-title .year {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 14vw, 10rem);
+    font-weight: 300; color: var(--sage);
+    line-height: 0.9; letter-spacing: -0.02em;
+  }
+  .hero-subtitle {
+    font-size: 1rem; color: var(--text-soft); text-align: center;
+    max-width: 400px; margin: 1.5rem 0 2.5rem;
+    line-height: 1.7;
+  }
+
+  /* COUNTDOWN */
+  .countdown {
+    display: flex; gap: 1rem; margin-bottom: 3rem;
+  }
+  .countdown-unit {
+    background: white;
+    border: 1px solid rgba(124,158,138,0.2);
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(124,158,138,0.1);
+    min-width: 70px;
+  }
+  .countdown-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--sage); line-height: 1;
+    display: block;
+  }
+  .countdown-label {
+    font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--text-soft); margin-top: 4px; display: block;
+  }
+
+  /* PARTICLES */
+  .particle-field {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .particle {
+    position: absolute; font-size: 1.2rem; animation: float-particle 8s infinite ease-in-out;
+    opacity: 0.6;
+  }
+  @keyframes float-particle {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-20px) rotate(15deg); }
+    75% { transform: translateY(10px) rotate(-10deg); }
+  }
+
+  /* CONFETTI BUTTON */
+  .confetti-btn {
+    background: linear-gradient(135deg, var(--rose), var(--gold));
+    color: white; border: none; border-radius: 50px;
+    padding: 1rem 2.5rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500; cursor: pointer;
+    letter-spacing: 0.05em; transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 32px rgba(196,131,122,0.3);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .confetti-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(196,131,122,0.4); }
+  .confetti-btn:active { transform: scale(0.97); }
+
+  /* CONFETTI CANVAS */
+  #confetti-canvas {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 9999;
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .section-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem; font-weight: 500;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--dark); margin-bottom: 1rem; line-height: 1.2;
+  }
+  .section-subtitle {
+    color: var(--text-soft); line-height: 1.7; max-width: 520px;
+  }
+  .section-inner { max-width: 900px; margin: 0 auto; }
+
+  /* DREAM LAB */
+  #dreamlab {
+    background: var(--dark);
+    position: relative; overflow: hidden;
+  }
+  #dreamlab .section-title { color: white; }
+  #dreamlab .section-eyebrow { color: var(--gold-light); }
+  #dreamlab .section-subtitle { color: rgba(255,255,255,0.55); }
+  .lab-bg {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(124,158,138,0.08) 0%, transparent 60%),
+                      radial-gradient(circle at 80% 20%, rgba(196,131,122,0.08) 0%, transparent 60%);
+  }
+  .recipe-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 2rem;
+    margin-top: 2.5rem;
+  }
+  .recipe-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-style: italic; color: var(--gold-light);
+    margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;
+  }
+  .ingredients-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;
+  }
+  .ingredient {
+    background: rgba(255,255,255,0.05); border-radius: 12px;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--sage-light);
+    transition: transform 0.2s, background 0.2s;
+    cursor: default;
+  }
+  .ingredient:hover {
+    transform: translateX(4px);
+    background: rgba(255,255,255,0.08);
+  }
+  .ingredient-dose {
+    font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--sage-light); margin-bottom: 4px;
+  }
+  .ingredient-name {
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    color: white; font-weight: 500;
+  }
+  .ingredient-note {
+    font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 3px;
+    font-style: italic;
+  }
+  .lab-quote {
+    margin-top: 2rem; padding: 1.5rem;
+    border: 1px dashed rgba(201,169,110,0.3);
+    border-radius: 12px; text-align: center;
+  }
+  .lab-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-style: italic;
+    color: rgba(255,255,255,0.7); line-height: 1.6;
+  }
+  .lab-quote span { color: var(--gold-light); }
+
+  /* MESSAGES */
+  #messages { background: var(--rose-pale); }
+  .messages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem; margin-top: 2.5rem;
+  }
+  .message-card {
+    background: white; border-radius: 20px;
+    padding: 1.75rem; position: relative;
+    box-shadow: 0 4px 24px rgba(196,131,122,0.08);
+    border: 1px solid rgba(196,131,122,0.1);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .message-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(196,131,122,0.15);
+  }
+  .message-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; line-height: 1; color: var(--rose-light);
+    position: absolute; top: 0.75rem; left: 1.25rem;
+    opacity: 0.5;
+  }
+  .message-text {
+    font-size: 0.95rem; line-height: 1.7; color: var(--text);
+    padding-top: 1.5rem;
+  }
+  .message-tag {
+    display: inline-block; margin-top: 1rem;
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    background: var(--rose-pale); color: var(--rose);
+    padding: 4px 12px; border-radius: 50px;
+  }
+
+  /* GAMES */
+  #games { background: var(--sage-pale); }
+  .games-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  .game-container {
+    background: white; border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 4px 24px rgba(124,158,138,0.1);
+    border: 1px solid rgba(124,158,138,0.15);
+  }
+  .game-title {
+    font-family: 'Playfair Display', serif; font-size: 1.2rem;
+    color: var(--dark); margin-bottom: 0.5rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .game-desc { font-size: 0.85rem; color: var(--text-soft); margin-bottom: 1.5rem; }
+
+  /* BALLOON GAME */
+  .balloon-field {
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+    min-height: 120px; justify-content: center; align-items: center;
+  }
+  .balloon {
+    font-size: 2.2rem; cursor: pointer; transition: transform 0.15s;
+    animation: balloon-bob 3s ease-in-out infinite;
+    user-select: none; display: inline-block;
+  }
+  .balloon:hover { transform: scale(1.2); }
+  @keyframes balloon-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .balloon-message {
+    text-align: center; font-size: 0.9rem; color: var(--sage);
+    font-weight: 500; min-height: 40px; padding: 0.5rem;
+    font-style: italic; background: var(--sage-pale);
+    border-radius: 10px; margin-top: 1rem; display: none;
+  }
+  .balloon-reset {
+    display: none; margin-top: 1rem; text-align: center;
+  }
+
+  /* QUIZ GAME */
+  .quiz-question {
+    font-size: 0.95rem; font-weight: 500; color: var(--dark);
+    margin-bottom: 1rem; line-height: 1.5;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.5rem; }
+  .quiz-option {
+    background: var(--sage-pale); border: 1.5px solid transparent;
+    border-radius: 10px; padding: 0.65rem 1rem;
+    font-size: 0.85rem; color: var(--text); cursor: pointer;
+    transition: all 0.2s; text-align: left;
+  }
+  .quiz-option:hover { border-color: var(--sage); background: white; }
+  .quiz-option.correct { border-color: var(--sage); background: white; color: var(--dark); font-weight: 500; }
+  .quiz-option.wrong { border-color: var(--rose-light); background: var(--rose-pale); opacity: 0.6; }
+  .quiz-fact {
+    margin-top: 1rem; padding: 0.75rem 1rem;
+    background: linear-gradient(135deg, var(--sage-pale), var(--gold-pale));
+    border-radius: 10px; font-size: 0.85rem;
+    color: var(--dark); line-height: 1.5; display: none;
+  }
+  .quiz-fact strong { color: var(--sage); }
+  .quiz-next {
+    display: none; margin-top: 0.75rem;
+    background: var(--sage); color: white; border: none;
+    border-radius: 8px; padding: 0.6rem 1.25rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .quiz-next:hover { background: var(--dark); }
+  .quiz-score { font-size: 0.8rem; color: var(--text-soft); margin-bottom: 0.75rem; }
+
+  /* FAVORITES */
+  #favorites { background: var(--gold-pale); }
+  .fav-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.25rem; margin-top: 2.5rem;
+  }
+  .fav-card {
+    background: white; border-radius: 16px; padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 2px 16px rgba(201,169,110,0.1);
+    border: 1px solid rgba(201,169,110,0.15);
+    transition: transform 0.2s;
+  }
+  .fav-card:hover { transform: translateY(-3px); }
+  .fav-icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+  .fav-label {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .fav-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: var(--dark); font-style: italic;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.5);
+    padding: 3rem 2rem; text-align: center;
+  }
+  footer .footer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; color: white; margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+  footer p { font-size: 0.85rem; line-height: 1.7; max-width: 400px; margin: 0 auto 1.5rem; }
+
+  /* SCROLL ANIMATIONS */
+  .fade-up { opacity: 0; transform: translateY(30px); }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    .games-grid { grid-template-columns: 1fr; }
+    .hero-title .year { font-size: clamp(3.5rem, 18vw, 5rem); }
+    .countdown { gap: 0.6rem; }
+    .countdown-unit { min-width: 60px; padding: 0.75rem 0.8rem; }
+    .countdown-num { font-size: 1.5rem; }
+  }
+
+  /* SMALL BUTTON */
+  .small-btn {
+    background: white; border: 1px solid rgba(124,158,138,0.3);
+    border-radius: 8px; padding: 0.5rem 1rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+    color: var(--sage); cursor: pointer; transition: all 0.2s;
+  }
+  .small-btn:hover { background: var(--sage); color: white; }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="logo"><span>Simsimty</span>'s Day</div>
+  <ul>
+    <li><a href="#dreamlab">Dream Lab</a></li>
+    <li><a href="#messages">Messages</a></li>
+    <li><a href="#games">Games</a></li>
+    <li><a href="#favorites">Favorites</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="particle-field" id="particles"></div>
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle"></div>
+
+  <p class="hero-eyebrow fade-up">May 2, 2004 → Forever Shining ✨</p>
+  <h1 class="hero-title fade-up">
+    Happy Birthday,<br><em>Yasmina</em>
+    <span class="year">22</span>
+  </h1>
+  <p class="hero-subtitle fade-up">
+    To the girl who heals people with knowledge, lights up rooms without trying, and makes the world a little warmer just by being in it.
+  </p>
+
+  <div class="countdown fade-up" id="countdown">
+    <div class="countdown-unit"><span class="countdown-num" id="cd-days">00</span><span class="countdown-label">Days</span></div>
+    <div class="countdown-unit"><span class="countdown-num" id="cd-hours">00</span><span class="countdown-label">Hours</span></div>
+    <div class="countdown-unit"><span class="countdown-num" id="cd-mins">00</span><span class="countdown-label">Mins</span></div>
+    <div class="countdown-unit"><span class="countdown-num" id="cd-secs">00</span><span class="countdown-label">Secs</span></div>
+  </div>
+
+  <button class="confetti-btn fade-up" onclick="launchConfetti()">
+    🎉 Celebrate!
+  </button>
+</section>
+
+<!-- DREAM LAB -->
+<section id="dreamlab">
+  <div class="lab-bg"></div>
+  <div class="section-inner" style="position:relative">
+    <p class="section-eyebrow fade-up">The Simsimty Formula</p>
+    <h2 class="section-title fade-up">The Dream Lab 🧪</h2>
+    <p class="section-subtitle fade-up">
+      While the labs of Pharmacy were the dream, the world of Nutrition gained a star. Healing people through what they eat? That's not a backup plan — that's a calling.
+    </p>
+
+    <div class="recipe-card fade-up">
+      <div class="recipe-title">🌿 Recipe for Yasmina — Batch No. 22</div>
+      <div class="ingredients-grid">
+        <div class="ingredient">
+          <div class="ingredient-dose">100mg daily</div>
+          <div class="ingredient-name">Ambitious Spirit</div>
+          <div class="ingredient-note">Pharmaceutical-grade determination</div>
+        </div>
+        <div class="ingredient">
+          <div class="ingredient-dose">Unlimited dose</div>
+          <div class="ingredient-name">Genuine Kindness</div>
+          <div class="ingredient-note">Cannot be synthesised — organic only</div>
+        </div>
+        <div class="ingredient">
+          <div class="ingredient-dose">3× per day</div>
+          <div class="ingredient-name">Expert Knowledge</div>
+          <div class="ingredient-note">Growing stronger with every lecture</div>
+        </div>
+        <div class="ingredient">
+          <div class="ingredient-dose">As needed</div>
+          <div class="ingredient-name">Contagious Laughter</div>
+          <div class="ingredient-note">Side effects: everyone around you smiles</div>
+        </div>
+        <div class="ingredient">
+          <div class="ingredient-dose">Foundational</div>
+          <div class="ingredient-name">Unshakable Loyalty</div>
+          <div class="ingredient-note">The rarest compound of all</div>
+        </div>
+        <div class="ingredient">
+          <div class="ingredient-dose">Infinite supply</div>
+          <div class="ingredient-name">Caring Heart</div>
+          <div class="ingredient-note">Active ingredient in every good thing you do</div>
+        </div>
+      </div>
+      <div class="lab-quote">
+        <p>"A Therapeutic Nutritionist doesn't just prescribe a diet — she <span>restores life from the inside out</span>. The world needs exactly what you're learning."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MESSAGES -->
+<section id="messages">
+  <div class="section-inner">
+    <p class="section-eyebrow fade-up">Brotherly Love Notes</p>
+    <h2 class="section-title fade-up">What I'll Always Remember 💌</h2>
+    <p class="section-subtitle fade-up">Some people walk into your life and quietly become irreplaceable. You did that without even trying.</p>
+
+    <div class="messages-grid">
+      <div class="message-card fade-up">
+        <p class="message-text">The way you genuinely listen — not just to respond, but to understand — is something I've never taken for granted. You make people feel heard in a world that moves too fast.</p>
+        <span class="message-tag">The Listener</span>
+      </div>
+      <div class="message-card fade-up">
+        <p class="message-text">You chose a path that asks so much of you every single day, and you never complain. You just show up and do the work. That quiet strength? I see it. I admire it deeply.</p>
+        <span class="message-tag">The Fighter</span>
+      </div>
+      <div class="message-card fade-up">
+        <p class="message-text">Being your friend means knowing there's always someone in my corner — not because they have to be, but because they choose to be. That's the difference. That's you.</p>
+        <span class="message-tag">The Constant</span>
+      </div>
+      <div class="message-card fade-up">
+        <p class="message-text">You'll be an incredible nutritionist. Not just because you're smart — you genuinely care about people's wellbeing in a way that can't be taught. Your patients will be so lucky.</p>
+        <span class="message-tag">The Future</span>
+      </div>
+      <div class="message-card fade-up">
+        <p class="message-text">22 is the age where you start to see exactly how strong you've been all along. Look back just long enough to be proud — then keep going. The best chapters are still being written.</p>
+        <span class="message-tag">The Chapter Ahead</span>
+      </div>
+      <div class="message-card fade-up">
+        <p class="message-text">You, Simsimty, are proof that the right person, doing the right work, with the right heart — changes things. Happy birthday to someone who already makes the world better.</p>
+        <span class="message-tag">Always & Forever</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section id="games">
+  <div class="section-inner">
+    <p class="section-eyebrow fade-up">Interactive Corner</p>
+    <h2 class="section-title fade-up">Birthday Playzone 🎈</h2>
+    <p class="section-subtitle fade-up">Two games just for Simsimty. No pressure — just joy.</p>
+
+    <div class="games-grid">
+      <!-- BALLOONS -->
+      <div class="game-container fade-up">
+        <div class="game-title">🎈 Pop a Balloon</div>
+        <p class="game-desc">Each balloon hides a little surprise. Tap one — see what pops out!</p>
+        <div class="balloon-field" id="balloon-field"></div>
+        <div class="balloon-message" id="balloon-msg"></div>
+        <div class="balloon-reset" id="balloon-reset">
+          <button class="small-btn" onclick="resetBalloons()">🎈 Refill Balloons</button>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="game-container fade-up">
+        <div class="game-title">🥗 The Nutrition Quiz</div>
+        <p class="game-desc">Every answer reveals something awesome about you. No wrong answers here.</p>
+        <div class="quiz-score" id="quiz-score">Question 1 of 5</div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-fact" id="quiz-fact"></div>
+        <button class="quiz-next" id="quiz-next" onclick="nextQuestion()">Next question →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAVORITES -->
+<section id="favorites">
+  <div class="section-inner">
+    <p class="section-eyebrow fade-up">Simsimty's World</p>
+    <h2 class="section-title fade-up">A Few of Her Favorite Things 🌸</h2>
+    <p class="section-subtitle fade-up">Beautiful inside and out — the kind of person whose smile makes everyone around her feel a little lighter.</p>
+
+    <div class="fav-grid">
+      <div class="fav-card fade-up">
+        <span class="fav-icon">🎓</span>
+        <div class="fav-label">Passion</div>
+        <div class="fav-value">Therapeutic Nutrition</div>
+      </div>
+      <div class="fav-card fade-up">
+        <span class="fav-icon">🍵</span>
+        <div class="fav-label">Fuel</div>
+        <div class="fav-value">A warm cup of tea</div>
+      </div>
+      <div class="fav-card fade-up">
+        <span class="fav-icon">🎵</span>
+        <div class="fav-label">Currently Playing</div>
+        <div class="fav-value">Lost On You — LP</div>
+      </div>
+      <div class="fav-card fade-up">
+        <span class="fav-icon">🩺</span>
+        <div class="fav-label">Biggest Dream</div>
+        <div class="fav-value">The most famous doctor in the world — for her father</div>
+      </div>
+      <div class="fav-card fade-up">
+        <span class="fav-icon">🌸</span>
+        <div class="fav-label">Her Superpower</div>
+        <div class="fav-value">A smile that changes the whole room</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 2.5rem; background: white; border-radius: 20px; padding: 2rem 2.5rem; border-left: 4px solid var(--rose); box-shadow: 0 4px 24px rgba(196,131,122,0.08);" class="fade-up">
+      <p style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.15em; color:var(--rose); margin-bottom:0.75rem; font-weight:500;">For Her Father 🤍</p>
+      <p style="font-family:'Playfair Display',serif; font-size:1.15rem; font-style:italic; color:var(--dark); line-height:1.7; margin-bottom:1rem;">
+        "She carries your dream in her hands every single day. Every lecture attended, every patient she will one day heal, every late night of studying — it's all a love letter to you. You wanted to see her as a doctor. She is becoming one. And she is doing it for you."
+      </p>
+      <p style="font-size:0.85rem; color:var(--text-soft); line-height:1.6;">
+        The most famous doctor in the world — that's where she's headed. Not just for herself. For him. 🤍
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-title">Simsimty ✨</div>
+  <p>Made with brotherly love for someone whose smile influences everyone lucky enough to be near her. May 22 be the year you see yourself the way your father always did — as someone truly extraordinary.</p>
+  <p style="font-size: 0.75rem; opacity: 0.4;">Happy Birthday, Yasmina — May 2, 2026 🌿</p>
+</footer>
+
+<script>
+  /* ─── COUNTDOWN ─── */
+  function updateCountdown() {
+    const now = new Date();
+    const bday = new Date(now.getFullYear(), 4, 2); // May 2
+    if (now > bday) bday.setFullYear(bday.getFullYear() + 1);
+    const diff = bday - now;
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const pad = n => String(n).padStart(2, '0');
+    document.getElementById('cd-days').textContent = pad(d);
+    document.getElementById('cd-hours').textContent = pad(h);
+    document.getElementById('cd-mins').textContent = pad(m);
+    document.getElementById('cd-secs').textContent = pad(s);
+    // If it's her birthday!
+    if (d === 0 && h === 0 && m === 0) {
+      document.querySelector('.hero-eyebrow').textContent = '🎂 TODAY IS YOUR DAY, SIMSIMTY! 🎂';
+    }
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  /* ─── PARTICLES ─── */
+  const emojis = ['💊','🌿','❤️','⭐','🍎','🥗','✨','💚'];
+  const field = document.getElementById('particles');
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      animation-delay: ${Math.random() * 6}s;
+      animation-duration: ${6 + Math.random() * 5}s;
+      font-size: ${0.8 + Math.random() * 0.8}rem;
+    `;
+    field.appendChild(p);
+  }
+
+  /* ─── CONFETTI ─── */
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  let confettiPieces = [];
+  let animFrame;
+
+  function launchConfetti() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    confettiPieces = [];
+    for (let i = 0; i < 160; i++) {
+      confettiPieces.push({
+        x: Math.random() * canvas.width,
+        y: -10 - Math.random() * 200,
+        w: 8 + Math.random() * 8,
+        h: 4 + Math.random() * 4,
+        color: ['#7C9E8A','#C4837A','#C9A96E','#A8C4B0','#E8ADA8','#E4C99A'][Math.floor(Math.random() * 6)],
+        speed: 2 + Math.random() * 3,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.2,
+        drift: (Math.random() - 0.5) * 1.5
+      });
+    }
+    if (animFrame) cancelAnimationFrame(animFrame);
+    drawConfetti();
+  }
+  function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    for (const p of confettiPieces) {
+      p.y += p.speed; p.x += p.drift; p.angle += p.spin;
+      if (p.y < canvas.height + 20) alive = true;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    }
+    if (alive) animFrame = requestAnimationFrame(drawConfetti);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  /* ─── BALLOONS ─── */
+  const balloonColors = ['🎈','🎀','🎊','🎁','🌟','💝','🌸','🎂'];
+  const balloonMessages = [
+    "You are literally one of a kind. The world ran out of the mold. 🌟",
+    "Heads up: every life you touch in nutrition will remember you forever. 💚",
+    "If kindness was a superpower, you'd be the hero of every story. 🦸‍♀️",
+    "22 years of Yasmina = the world getting progressively better. It's science. 📊",
+    "Your future patients don't know how lucky they are yet. Spoiler: very. 🌿",
+    "Remember that one time you— actually, all the times. Every single one. 😄",
+    "Someone out there is going to say 'my nutritionist changed my life.' That's you. 🙌",
+    "Happy Birthday from someone who's genuinely proud to know you. 💛"
+  ];
+  let balloonQueue = [...balloonMessages].sort(() => Math.random() - 0.5);
+
+  function buildBalloons() {
+    const f = document.getElementById('balloon-field');
+    f.innerHTML = '';
+    balloonColors.forEach((emoji, i) => {
+      const b = document.createElement('span');
+      b.className = 'balloon';
+      b.textContent = emoji;
+      b.style.animationDelay = (i * 0.3) + 's';
+      b.onclick = () => popBalloon(b, i);
+      f.appendChild(b);
+    });
+    balloonQueue = [...balloonMessages].sort(() => Math.random() - 0.5);
+    document.getElementById('balloon-msg').style.display = 'none';
+    document.getElementById('balloon-reset').style.display = 'none';
+  }
+  let poppedCount = 0;
+  function popBalloon(el, idx) {
+    el.style.transform = 'scale(0)';
+    el.style.opacity = '0';
+    el.style.transition = 'all 0.3s';
+    el.onclick = null;
+    poppedCount++;
+    const msg = document.getElementById('balloon-msg');
+    msg.textContent = balloonQueue[poppedCount % balloonMessages.length];
+    msg.style.display = 'block';
+    const remaining = document.querySelectorAll('.balloon:not([style*="scale(0)"])');
+    if (remaining.length === 0) document.getElementById('balloon-reset').style.display = 'block';
+  }
+  function resetBalloons() { poppedCount = 0; buildBalloons(); }
+  buildBalloons();
+
+  /* ─── QUIZ ─── */
+  const questions = [
+    {
+      q: "What vitamin is essential for immune function and can also be found in citrus fruits?",
+      options: ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin K"],
+      correct: 1,
+      fact: "Vitamin C! Just like you, Yasmina — essential for keeping everything around you healthy and bright. ✨"
+    },
+    {
+      q: "Which macronutrient is the primary energy source for the brain?",
+      options: ["Protein", "Fat", "Carbohydrates", "Fiber"],
+      correct: 2,
+      fact: "Carbohydrates! And your brain must run on rocket fuel, because the ideas and care you put into everything? Extraordinary. 🧠"
+    },
+    {
+      q: "What does a Therapeutic Nutritionist primarily do?",
+      options: ["Prescribe medications", "Use diet to manage health conditions", "Perform surgery", "Run lab tests only"],
+      correct: 1,
+      fact: "Use diet to heal. You chose the most holistic, powerful form of medicine — food as therapy. Future patients? Incredibly lucky. 🌿"
+    },
+    {
+      q: "Omega-3 fatty acids are best known for supporting which organ?",
+      options: ["The liver", "The kidneys", "The heart and brain", "The lungs"],
+      correct: 2,
+      fact: "Heart and brain! And yours are both exceptional — you love deeply and think brilliantly. That combination is rare. 💙"
+    },
+    {
+      q: "Which mineral is crucial for bone health and is found in dairy and leafy greens?",
+      options: ["Iron", "Calcium", "Magnesium", "Zinc"],
+      correct: 1,
+      fact: "Calcium! And just like calcium, Yasmina — you are the structural foundation that holds things together for everyone around you. 💚"
+    }
+  ];
+  let qIdx = 0, answered = false;
+
+  function loadQuestion() {
+    if (qIdx >= questions.length) {
+      document.getElementById('quiz-question').textContent = "You did it! 🎉";
+      document.getElementById('quiz-options').innerHTML = '<p style="color:var(--sage); font-size:0.9rem; font-style:italic;">You answered everything — and every answer proves it: you\'re going to be an incredible nutritionist. Proud of you, Simsimty. 🌿</p>';
+      document.getElementById('quiz-score').textContent = `All ${questions.length} done! 🌟`;
+      document.getElementById('quiz-fact').style.display = 'none';
+      document.getElementById('quiz-next').style.display = 'none';
+      return;
+    }
+    const q = questions[qIdx];
+    answered = false;
+    document.getElementById('quiz-score').textContent = `Question ${qIdx + 1} of ${questions.length}`;
+    document.getElementById('quiz-question').textContent = q.q;
+    document.getElementById('quiz-fact').style.display = 'none';
+    document.getElementById('quiz-next').style.display = 'none';
+    const opts = document.getElementById('quiz-options');
+    opts.innerHTML = '';
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.textContent = opt;
+      btn.onclick = () => answerQuiz(i);
+      opts.appendChild(btn);
+    });
+  }
+  function answerQuiz(chosen) {
+    if (answered) return;
+    answered = true;
+    const q = questions[qIdx];
+    const btns = document.querySelectorAll('.quiz-option');
+    btns.forEach((b, i) => {
+      b.onclick = null;
+      if (i === q.correct) b.classList.add('correct');
+      else if (i === chosen && chosen !== q.correct) b.classList.add('wrong');
+    });
+    const fact = document.getElementById('quiz-fact');
+    fact.innerHTML = '<strong>✨ Yasmina Fact:</strong> ' + q.fact;
+    fact.style.display = 'block';
+    document.getElementById('quiz-next').style.display = 'inline-block';
+  }
+  function nextQuestion() { qIdx++; loadQuestion(); }
+  loadQuestion();
+
+  /* ─── GSAP SCROLL ANIMATIONS ─── */
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray('.fade-up').forEach(el => {
+    gsap.fromTo(el,
+      { opacity: 0, y: 30 },
+      {
+        opacity: 1, y: 0, duration: 0.7, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+      }
+    );
+  });
+
+  /* ─── HERO ANIMATIONS ─── */
+  gsap.timeline({ delay: 0.2 })
+    .fromTo('.hero-eyebrow', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 })
+    .fromTo('.hero-title', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7 }, '-=0.3')
+    .fromTo('.hero-subtitle', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, '-=0.4')
+    .fromTo('.countdown', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }, '-=0.3')
+    .fromTo('.confetti-btn', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4 }, '-=0.2');
+</script>
+</body>
+</html>
