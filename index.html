@@ -11,8 +11,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <style>
   :root {
-
-    
     --sage: #7C9E8A;
     --sage-light: #A8C4B0;
     --sage-pale: #E8F0EB;
@@ -406,11 +404,165 @@
     color: var(--sage); cursor: pointer; transition: all 0.2s;
   }
   .small-btn:hover { background: var(--sage); color: white; }
+
+  /* MUSIC PLAYER */
+  #music-player {
+    position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 200;
+  }
+  .music-btn {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--sage), var(--dark));
+    border: none; cursor: pointer;
+    font-size: 1.4rem; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 24px rgba(45,59,53,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; z-index: 2;
+  }
+  .music-btn:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(45,59,53,0.45); }
+  .music-btn.playing { animation: pulse-ring 1.8s ease-in-out infinite; }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(124,158,138,0.5), 0 6px 24px rgba(45,59,53,0.35); }
+    70% { box-shadow: 0 0 0 14px rgba(124,158,138,0), 0 6px 24px rgba(45,59,53,0.35); }
+    100% { box-shadow: 0 0 0 0 rgba(124,158,138,0), 0 6px 24px rgba(45,59,53,0.35); }
+  }
+  .music-panel {
+    position: absolute; bottom: 70px; right: 0;
+    background: white; border-radius: 20px;
+    padding: 1.25rem;
+    width: 260px;
+    box-shadow: 0 12px 48px rgba(45,59,53,0.18);
+    border: 1px solid rgba(124,158,138,0.15);
+    transform: scale(0.85) translateY(10px);
+    transform-origin: bottom right;
+    opacity: 0; pointer-events: none;
+    transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .music-panel.open {
+    transform: scale(1) translateY(0);
+    opacity: 1; pointer-events: all;
+  }
+  .music-panel-title {
+    font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em;
+    color: var(--text-soft); margin-bottom: 1rem;
+  }
+  .song-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.6rem 0.75rem; border-radius: 10px;
+    cursor: pointer; transition: background 0.15s;
+    margin-bottom: 0.25rem;
+  }
+  .song-item:hover { background: var(--sage-pale); }
+  .song-item.active { background: var(--sage-pale); }
+  .song-item.active .song-name { color: var(--sage); font-weight: 500; }
+  .song-icon { font-size: 1.2rem; flex-shrink: 0; width: 32px; height: 32px;
+    background: var(--sage-pale); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; }
+  .song-item.active .song-icon { background: var(--sage); }
+  .song-info { flex: 1; min-width: 0; }
+  .song-name { font-size: 0.85rem; color: var(--dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .song-artist { font-size: 0.72rem; color: var(--text-soft); margin-top: 1px; }
+  .music-progress {
+    margin-top: 1rem; padding-top: 1rem;
+    border-top: 1px solid rgba(124,158,138,0.12);
+    display: none;
+  }
+  .music-progress.visible { display: block; }
+  .progress-bar-track {
+    height: 4px; background: var(--sage-pale); border-radius: 2px;
+    cursor: pointer; position: relative;
+  }
+  .progress-bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--sage), var(--gold));
+    border-radius: 2px; width: 0%; transition: width 0.5s linear;
+  }
+  .progress-times {
+    display: flex; justify-content: space-between;
+    font-size: 0.65rem; color: var(--text-soft); margin-top: 4px;
+  }
+  .music-controls {
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+    margin-top: 0.75rem;
+  }
+  .ctrl-btn {
+    background: none; border: none; font-size: 1.1rem; cursor: pointer;
+    color: var(--text-soft); transition: color 0.15s, transform 0.15s; padding: 4px;
+  }
+  .ctrl-btn:hover { color: var(--sage); transform: scale(1.15); }
+  .ctrl-play {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--sage); border: none; cursor: pointer; font-size: 0.9rem;
+    display: flex; align-items: center; justify-content: center;
+    color: white; transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 12px rgba(124,158,138,0.3);
+  }
+  .ctrl-play:hover { background: var(--dark); transform: scale(1.05); }
 </style>
 </head>
 <body>
 
 <canvas id="confetti-canvas"></canvas>
+
+<!-- MUSIC PLAYER -->
+<div id="music-player">
+  <div class="music-panel" id="music-panel">
+    <div class="music-panel-title">🎂 Birthday Playlist for Simsimty</div>
+
+    <div class="song-item" onclick="playSong(0)" id="song-0">
+      <div class="song-icon">🥂</div>
+      <div class="song-info">
+        <div class="song-name">Happy Birthday</div>
+        <div class="song-artist">Classic — Just for you</div>
+      </div>
+    </div>
+    <div class="song-item" onclick="playSong(1)" id="song-1">
+      <div class="song-icon">🌸</div>
+      <div class="song-info">
+        <div class="song-name">A Thousand Years</div>
+        <div class="song-artist">Christina Perri</div>
+      </div>
+    </div>
+    <div class="song-item" onclick="playSong(2)" id="song-2">
+      <div class="song-icon">✨</div>
+      <div class="song-info">
+        <div class="song-name">You Are The Best Thing</div>
+        <div class="song-artist">Ray LaMontagne</div>
+      </div>
+    </div>
+    <div class="song-item" onclick="playSong(3)" id="song-3">
+      <div class="song-icon">💛</div>
+      <div class="song-info">
+        <div class="song-name">Count On Me</div>
+        <div class="song-artist">Bruno Mars</div>
+      </div>
+    </div>
+    <div class="song-item" onclick="playSong(4)" id="song-4">
+      <div class="song-icon">🎂</div>
+      <div class="song-info">
+        <div class="song-name">Golden</div>
+        <div class="song-artist">Harry Styles</div>
+      </div>
+    </div>
+
+    <div class="music-progress" id="music-progress">
+      <div class="progress-bar-track" onclick="seekAudio(event)" id="progress-track">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-times">
+        <span id="time-cur">0:00</span>
+        <span id="time-dur">0:00</span>
+      </div>
+      <div class="music-controls">
+        <button class="ctrl-btn" onclick="prevSong()" title="Previous">⏮</button>
+        <button class="ctrl-play" id="ctrl-play" onclick="togglePlay()">▶</button>
+        <button class="ctrl-btn" onclick="nextSong()" title="Next">⏭</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="music-btn" id="music-toggle-btn" onclick="toggleMusicPanel()" title="Birthday Music 🎵">
+    🎵
+  </button>
+</div>
 
 <!-- NAV -->
 <nav>
@@ -830,6 +982,129 @@
   }
   function nextQuestion() { qIdx++; loadQuestion(); }
   loadQuestion();
+
+  /* ─── MUSIC PLAYER ─── */
+  // Using YouTube embed audio via iframe trick for free streaming
+  // Songs mapped to YouTube IDs
+  const songs = [
+    { title: "Happy Birthday", artist: "Classic — Just for you", yt: "oyFQVZ2h0V8" },
+    { title: "A Thousand Years", artist: "Christina Perri", yt: "rtOvBOTyX00" },
+    { title: "You Are The Best Thing", artist: "Ray LaMontagne", yt: "p1TqQFKLiEQ" },
+    { title: "Count On Me", artist: "Bruno Mars", yt: "8FaHPU_bYFQ" },
+    { title: "Golden", artist: "Harry Styles", yt: "P3cffdsEXXw" }
+  ];
+
+  let currentSong = -1;
+  let panelOpen = false;
+  let ytPlayer = null;
+  let progressInterval = null;
+
+  // Create hidden YouTube iframe container
+  const ytContainer = document.createElement('div');
+  ytContainer.style.cssText = 'position:fixed;bottom:-999px;left:-999px;width:1px;height:1px;overflow:hidden;';
+  ytContainer.innerHTML = '<div id="yt-iframe-holder"></div>';
+  document.body.appendChild(ytContainer);
+
+  // Load YouTube IFrame API
+  const ytScript = document.createElement('script');
+  ytScript.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(ytScript);
+
+  window.onYouTubeIframeAPIReady = function() {
+    ytPlayer = new YT.Player('yt-iframe-holder', {
+      height: '1', width: '1',
+      videoId: songs[0].yt,
+      playerVars: { autoplay: 0, controls: 0, rel: 0 },
+      events: {
+        onStateChange: function(e) {
+          if (e.data === YT.PlayerState.PLAYING) {
+            document.getElementById('ctrl-play').textContent = '⏸';
+            document.getElementById('music-toggle-btn').classList.add('playing');
+            document.getElementById('music-toggle-btn').textContent = '🎶';
+            startProgress();
+          } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
+            document.getElementById('ctrl-play').textContent = '▶';
+            document.getElementById('music-toggle-btn').classList.remove('playing');
+            document.getElementById('music-toggle-btn').textContent = '🎵';
+            if (e.data === YT.PlayerState.ENDED) nextSong();
+          }
+        }
+      }
+    });
+  };
+
+  function toggleMusicPanel() {
+    panelOpen = !panelOpen;
+    document.getElementById('music-panel').classList.toggle('open', panelOpen);
+  }
+
+  function playSong(idx) {
+    // Deactivate old
+    if (currentSong >= 0) {
+      document.getElementById('song-' + currentSong).classList.remove('active');
+      document.getElementById('song-' + currentSong).querySelector('.song-icon').style.color = '';
+    }
+    currentSong = idx;
+    document.getElementById('song-' + idx).classList.add('active');
+    document.getElementById('music-progress').classList.add('visible');
+
+    if (ytPlayer && ytPlayer.loadVideoById) {
+      ytPlayer.loadVideoById(songs[idx].yt);
+    }
+  }
+
+  function togglePlay() {
+    if (!ytPlayer || currentSong < 0) { playSong(0); return; }
+    const state = ytPlayer.getPlayerState();
+    if (state === YT.PlayerState.PLAYING) ytPlayer.pauseVideo();
+    else ytPlayer.playVideo();
+  }
+
+  function nextSong() {
+    const next = (currentSong + 1) % songs.length;
+    playSong(next);
+  }
+  function prevSong() {
+    const prev = (currentSong - 1 + songs.length) % songs.length;
+    playSong(prev);
+  }
+
+  function startProgress() {
+    clearInterval(progressInterval);
+    progressInterval = setInterval(() => {
+      if (!ytPlayer || !ytPlayer.getCurrentTime) return;
+      const cur = ytPlayer.getCurrentTime() || 0;
+      const dur = ytPlayer.getDuration() || 0;
+      if (dur > 0) {
+        document.getElementById('progress-fill').style.width = ((cur / dur) * 100) + '%';
+        document.getElementById('time-cur').textContent = fmtTime(cur);
+        document.getElementById('time-dur').textContent = fmtTime(dur);
+      }
+    }, 800);
+  }
+
+  function seekAudio(e) {
+    if (!ytPlayer || !ytPlayer.getDuration) return;
+    const track = document.getElementById('progress-track');
+    const rect = track.getBoundingClientRect();
+    const pct = (e.clientX - rect.left) / rect.width;
+    ytPlayer.seekTo(pct * ytPlayer.getDuration(), true);
+  }
+
+  function fmtTime(s) {
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return m + ':' + String(sec).padStart(2, '0');
+  }
+
+  // Close panel when clicking outside
+  document.addEventListener('click', function(e) {
+    const player = document.getElementById('music-player');
+    if (panelOpen && !player.contains(e.target)) {
+      panelOpen = false;
+      document.getElementById('music-panel').classList.remove('open');
+    }
+  });
 
   /* ─── GSAP SCROLL ANIMATIONS ─── */
   gsap.registerPlugin(ScrollTrigger);
